@@ -61,8 +61,8 @@ const games = [
         alt: "VEIL SENTINEL-09 boss battle",
       },
     ],
-    download: "/projects/games/veil-windows.zip",
-    downloadName: "VEIL-Windows.zip",
+    download: "https://github.com/ReubenAlwyn/myportfolio/releases/download/v1.0.0/veil-windows.zip",
+downloadName: "VEIL-Windows.zip",
   },
   {
     number: "02",
@@ -87,8 +87,8 @@ const games = [
         alt: "IGNIS reality shifting puzzle",
       },
     ],
-    download: "/projects/games/ignis-windows.zip",
-    downloadName: "IGNIS-Windows.zip",
+    download: "https://github.com/ReubenAlwyn/myportfolio/releases/download/v1.0.0/ignis-windows.zip",
+downloadName: "IGNIS-Windows.zip",
   },
 ];
 
