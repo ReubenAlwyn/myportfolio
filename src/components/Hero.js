@@ -4,11 +4,14 @@
 import { motion } from "motion/react";
 import FluidBackground from "./FluidBackground";
 import ChromeSphere from "./ChromeSphere";
+import { useEffectsEnabled } from "./EffectsContext";
 
 export default function Hero() {
+  const effectsEnabled = useEffectsEnabled();
+
   return (
     <section className="hero" id="home">
-      <FluidBackground />
+      {effectsEnabled && <FluidBackground />}
 
       <div className="hero-meta">
         <span>PORTFOLIO / 2026</span>
@@ -35,7 +38,7 @@ export default function Hero() {
         </motion.h1>
       </div>
 
-      <ChromeSphere />
+      {effectsEnabled && <ChromeSphere />}
     </section>
   );
 }

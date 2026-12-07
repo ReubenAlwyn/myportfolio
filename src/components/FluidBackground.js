@@ -2,18 +2,26 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useEffectsEnabled } from "./EffectsContext";
 
 export default function FluidBackground({
   color = { r: 1, g: 0.005, b: 0.015 },
   className = "",
 }) {
   const canvasRef = useRef(null);
+  const instanceRef = useRef(null);
 
+  const effectsEnabled = useEffectsEnabled();
   const { r, g, b } = color;
 
   useEffect(() => {
+    if (!effectsEnabled) return;
+
     let active = true;
     let cleanup = () => {};
+
+    const instanceId = {};
+    instanceRef.current = instanceId;
 
     async function startFluid() {
       try {
@@ -27,11 +35,9 @@ export default function FluidBackground({
         WebGLFluid(canvas, {
           TRIGGER: "hover",
 
-          // Reduced simulation workload
           SIM_RESOLUTION: 96,
           DYE_RESOLUTION: 512,
 
-          // Preserve lingering fluid
           DENSITY_DISSIPATION: 0.995,
           VELOCITY_DISSIPATION: 0.08,
 
@@ -66,7 +72,10 @@ export default function FluidBackground({
         section.addEventListener("pointermove", handlePointerMove);
 
         cleanup = () => {
-          section.removeEventListener("pointermove", handlePointerMove);
+          section.removeEventListener(
+            "pointermove",
+            handlePointerMove
+          );
         };
       } catch (error) {
         console.error("Fluid background failed:", error);
@@ -75,16 +84,31 @@ export default function FluidBackground({
 
     startFluid();
 
+    
     return () => {
       active = false;
       cleanup();
-    };
-  }, [r, g, b]);
 
-  return (
+      const canvas = canvasRef.current;
+
+      requestAnimationFrame(() => {
+        if (instanceRef.current !== instanceId || !canvas) return;
+
+        const gl =
+          canvas.getContext("webgl2") ||
+          canvas.getContext("webgl") ||
+          canvas.getContext("experimental-webgl");
+
+        gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      });
+    };
+
+  }, [effectsEnabled, r, g, b]);
+
+  return effectsEnabled ? (
     <canvas
       ref={canvasRef}
       className={`fluid-background ${className}`}
     />
-  );
+  ) : null;
 }
