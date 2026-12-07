@@ -47,8 +47,18 @@ export default function Home() {
     }
   }, [effectsEnabled, settingsLoaded]);
 
+  const toggleEffects = () => {
+    setEffectsEnabled((previous) => !previous);
+  };
+
   return (
-    <EffectsContext.Provider value={effectsEnabled && settingsLoaded}>
+    <EffectsContext.Provider
+      value={{
+        enabled: effectsLoadedValue(effectsEnabled, settingsLoaded),
+        ready: settingsLoaded,
+        toggleEffects,
+      }}
+    >
       <main>
         <ScrollProgress />
         <Navbar />
@@ -66,33 +76,11 @@ export default function Home() {
         <SectionDivider />
         <Contact />
         <BackToTop />
-
-        {settingsLoaded && (
-          <button
-            className={`effects-toggle ${
-              effectsEnabled ? "is-on" : "is-off"
-            }`}
-            onClick={() => setEffectsEnabled((previous) => !previous)}
-            aria-label={`Turn visual effects ${
-              effectsEnabled ? "off" : "on"
-            }`}
-            aria-pressed={effectsEnabled}
-          >
-            <span className="effects-toggle-label">
-              Visual effects<br></br>
-              (keep off for reduced lag)
-            </span>
-
-            <span className="effects-switch">
-              <span className="effects-switch-knob" />
-            </span>
-
-            <span className="effects-toggle-status">
-              {effectsEnabled ? "ON" : "OFF"}
-            </span>
-          </button>
-        )}
       </main>
     </EffectsContext.Provider>
   );
+}
+
+function effectsLoadedValue(enabled, loaded) {
+  return loaded && enabled;
 }

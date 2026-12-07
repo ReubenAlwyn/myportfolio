@@ -3850,13 +3850,16 @@ section:not(.hero) h2 span {
 
 .effects-toggle {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 9999;
+  right: 100px; 
+  bottom: 30px;
+  z-index: 9999; 
 
   display: flex;
   align-items: center;
   gap: 12px;
+
+  /* Keep the rest of your existing styling */
+
 
   padding: 11px 14px;
 
@@ -3930,9 +3933,105 @@ section:not(.hero) h2 span {
 
 @media (max-width: 600px) {
   .effects-toggle {
-    right: 14px;
+    right: 76px;
     bottom: 14px;
     gap: 9px;
     padding: 10px 12px;
   }
+} 
+
+
+/* ================================
+   HERO VISUAL EFFECTS TOGGLE
+================================ */
+
+.effects-toggle {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 14px;
+
+  color: #f0efea;
+  background: rgba(16, 16, 16, 0.92);
+  border: 1px solid rgba(240, 239, 234, 0.2);
+  border-radius: 6px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    opacity 0.25s ease;
 }
+
+.effects-toggle:hover {
+  border-color: #8f1725;
+}
+
+.effects-toggle-label {
+  white-space: nowrap;
+}
+
+.effects-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  width: 36px;
+  height: 20px;
+  padding: 3px;
+
+  background: #444;
+  border-radius: 20px;
+
+  transition: background 0.25s ease;
+}
+
+.effects-switch-knob {
+  display: block;
+  width: 14px;
+  height: 14px;
+
+  background: #f0efea;
+  border-radius: 50%;
+
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+}
+
+.effects-toggle.is-on .effects-switch {
+  background: #8f1725;
+}
+
+.effects-toggle.is-on .effects-switch-knob {
+  transform: translateX(16px);
+}
+
+.effects-toggle-status {
+  min-width: 20px;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .effects-toggle {
+    right: 16px;
+    bottom: 16px;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+}
+ 

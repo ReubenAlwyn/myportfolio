@@ -4,10 +4,11 @@
 import { motion } from "motion/react";
 import FluidBackground from "./FluidBackground";
 import ChromeSphere from "./ChromeSphere";
-import { useEffectsEnabled } from "./EffectsContext";
+import { useEffectsEnabled, useEffectsControls } from "./EffectsContext";
 
 export default function Hero() {
   const effectsEnabled = useEffectsEnabled();
+  const { ready, toggleEffects } = useEffectsControls();
 
   return (
     <section className="hero" id="home">
@@ -39,6 +40,31 @@ export default function Hero() {
       </div>
 
       {effectsEnabled && <ChromeSphere />}
+
+      {ready && (
+        <button
+          className={`effects-toggle ${
+            effectsEnabled ? "is-on" : "is-off"
+          }`}
+          onClick={toggleEffects}
+          aria-label={`Turn visual effects ${
+            effectsEnabled ? "off" : "on"
+          }`}
+          aria-pressed={effectsEnabled}
+        >
+          <span className="effects-toggle-label">
+            Visual effects
+          </span>
+
+          <span className="effects-switch">
+            <span className="effects-switch-knob" />
+          </span>
+
+          <span className="effects-toggle-status">
+            {effectsEnabled ? "ON" : "OFF"}
+          </span>
+        </button>
+      )}
     </section>
   );
 }
